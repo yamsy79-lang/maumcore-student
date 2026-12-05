@@ -1,0 +1,15 @@
+{
+  "name": "마음코어 - 나를 알아가는 네 가지 미션",
+  "short_name": "마음코어",
+  "description": "나의 감각과 선택을 알아차리고 필요한 조건과 작은 행동을 직접 정리하는 참여 웹앱",
+  "lang": "ko-KR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F4F6F2",
+  "theme_color": "#182B39",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
