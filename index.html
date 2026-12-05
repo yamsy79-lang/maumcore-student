@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#182B39">
+  <meta name="description" content="나의 감각과 선택을 알아차리고, 필요한 조건과 작은 행동을 스스로 정리하는 마음코어 참여 웹앱">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="./app.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <title>마음코어 | 나를 알아가는 네 가지 미션</title>
+  <style>
+    :root{
+      --ink:#182B39;--muted:#687A80;--paper:#F4F6F2;--white:#FFFFFF;--line:#DFE6E1;
+      --mint:#D9EEE5;--mint-strong:#75AE99;--peach:#FCE6D9;--peach-strong:#D98764;
+      --blue:#E1ECF7;--blue-strong:#6C91B6;--lilac:#EEE8F7;--lilac-strong:#9584B7;
+      --yellow:#F8EFCB;--shadow:0 10px 30px rgba(24,43,57,.07);--radius:22px;
+    }
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+    button,input,textarea,select{font:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #8FBCA9;outline-offset:2px}
+    .app{max-width:760px;min-height:100dvh;margin:0 auto;background:var(--paper);padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+    .top{position:sticky;top:0;z-index:20;background:rgba(24,43,57,.97);color:#fff;padding:12px 18px 13px;box-shadow:0 4px 18px rgba(15,35,48,.12);backdrop-filter:blur(12px)}
+    .toprow{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:-.04em}.brandmark{width:36px;height:36px;border-radius:13px;display:grid;place-items:center;color:var(--ink);background:linear-gradient(135deg,#B9DECF,#F3D78F);font-size:18px}.brand small{display:block;font-size:9px;color:#BDD0CE;font-weight:650;letter-spacing:.12em;margin-top:-2px}.save{font-size:10px;color:#C8D7D5;white-space:nowrap}.progress-wrap{margin-top:12px}.progress-meta{display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#C5D3D2;margin-bottom:6px}.progress{height:5px;border-radius:20px;background:#435660;overflow:hidden}.progress>span{height:100%;display:block;width:0;background:linear-gradient(90deg,#9DD1BA,#F0D48E);border-radius:20px;transition:width .3s}
+    main{padding:20px 16px 28px}.intro{padding:24px 21px 22px;background:var(--ink);color:#fff;border-radius:26px;position:relative;overflow:hidden;box-shadow:var(--shadow);margin-bottom:17px}.intro:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:rgba(217,238,229,.13);right:-60px;top:-60px}.eyebrow{font-size:10px;font-weight:850;letter-spacing:.14em;color:#B9D8CB}.intro h1{font-size:clamp(27px,7vw,38px);line-height:1.2;letter-spacing:-.06em;margin:12px 0 9px;position:relative;z-index:1}.intro p{margin:0;color:#D4E0DC;font-size:13px;max-width:480px;position:relative;z-index:1}.intro-foot{display:flex;align-items:center;gap:8px;margin-top:20px;position:relative;z-index:1}.mini-pill{font-size:10px;font-weight:750;padding:7px 10px;border-radius:100px;background:rgba(255,255,255,.12);color:#EDF5F1}
+    .privacy{padding:13px 14px;border:1px solid #DBE7E0;background:#EAF3ED;border-radius:16px;font-size:11px;color:#49645A;margin:14px 0}.privacy b{display:block;font-size:12px;color:#2E5144;margin-bottom:3px}
+    .card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:19px;margin:14px 0;box-shadow:var(--shadow)}.card h2{font-size:19px;letter-spacing:-.045em;margin:0 0 5px}.card h3{font-size:15px;letter-spacing:-.03em;margin:0 0 6px}.muted{font-size:12px;color:var(--muted);margin:0}.sectiontag{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:100px;background:#EEF3EF;color:#4C6C5D;font-size:10px;font-weight:850;letter-spacing:.03em;margin-bottom:11px}.section-title{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:14px}.quest-no{font-size:10px;color:#829398;font-weight:850;letter-spacing:.12em}.quest-title{font-size:25px;line-height:1.2;letter-spacing:-.055em;margin:6px 0 8px}.quest-intro{font-size:13px;color:var(--muted);margin:0}
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:16px 0}.stepbtn{border:1px solid var(--line);background:#fff;border-radius:14px;padding:10px 5px;text-align:center;color:#7B8B8C;font-size:10px;font-weight:800;min-height:62px}.stepbtn .n{display:grid;place-items:center;width:23px;height:23px;margin:0 auto 5px;border-radius:8px;background:#EEF1EF;font-size:11px}.stepbtn.active{background:var(--ink);color:#fff;border-color:var(--ink)}.stepbtn.active .n{background:var(--mint);color:var(--ink)}.stepbtn.done{background:var(--mint);color:#355D4C;border-color:#C2E0D1}.stepbtn.done .n{background:#AED5C3;color:#183A2D}
+    .view{display:none;animation:rise .24s ease}.view.active{display:block}@keyframes rise{from{opacity:.6;transform:translateY(5px)}to{opacity:1;transform:none}}
+    .options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.option{border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:16px;padding:13px 12px;text-align:left;min-height:68px;font-size:13px;font-weight:780;line-height:1.35;transition:.16s}.option small{display:block;font-size:10px;color:var(--muted);font-weight:500;margin-top:5px}.option.selected{background:var(--mint);border-color:#78AA96;box-shadow:inset 0 0 0 1px #78AA96}.option:active{transform:scale(.985)}
+    .colors{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.colorpick{border:1.5px solid transparent;background:white;border-radius:15px;padding:11px 4px 9px;text-align:center;color:var(--ink);font-size:11px;font-weight:750}.swatch{width:32px;height:32px;border-radius:12px;margin:0 auto 6px;border:1px solid rgba(0,0,0,.05)}.colorpick.selected{border-color:var(--ink);box-shadow:0 0 0 2px var(--white) inset}.field{margin:15px 0}.field label{display:block;font-size:12px;font-weight:800;margin-bottom:7px}.field input,.field textarea,.field select{width:100%;border:1.5px solid var(--line);background:#FBFCFA;border-radius:13px;padding:13px 13px;color:var(--ink);font-size:13px;outline:none;min-height:46px}.field textarea{min-height:84px;resize:vertical}.field input:focus,.field textarea:focus{border-color:#78AA96;background:#fff}.hint{font-size:10px;color:#879497;margin-top:5px}
+    .pillrow{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.pillbtn{border:1px solid var(--line);border-radius:100px;background:#fff;color:#5D7074;padding:9px 12px;font-size:11px;font-weight:750}.pillbtn.selected{background:var(--ink);color:#fff;border-color:var(--ink)}
+    .scene{border:1px solid var(--line);border-radius:16px;padding:13px;background:#FBFCFA;text-align:left;cursor:pointer;min-height:110px}.scene.selected{border:1.5px solid var(--ink);background:#F1F7F3}.scene .emoji{font-size:22px}.scene b{display:block;font-size:13px;margin:5px 0 3px}.scene p{font-size:10px;color:var(--muted);margin:0}.scene-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+    .promptbox{border:1px dashed #B7C9C0;background:#F5F9F6;padding:13px;border-radius:14px;font-size:12px;color:#4D625A;line-height:1.65}.callout{padding:13px 14px;border-radius:15px;font-size:11px;background:#F8F3DF;color:#675A32;border:1px solid #ECE2BB;margin:14px 0}.callout strong{display:block;margin-bottom:3px;font-size:12px}.callout.blue{background:#EDF4FA;border-color:#DCE8F2;color:#435D73}.callout.mint{background:#EBF5EF;border-color:#D9EADF;color:#476355}
+    .mission{background:linear-gradient(135deg,#EFF7F2,#F7F3E5);border:1px solid #DDE9DF;border-radius:18px;padding:15px;margin:14px 0}.mission .badge{display:inline-block;background:#fff;border-radius:100px;padding:5px 9px;color:#536B5C;font-size:10px;font-weight:850}.mission h3{margin:9px 0 4px;font-size:16px}.mission p{font-size:12px;color:#5E716C;margin:0}
+    .checkgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.checkitem{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:13px;padding:11px 10px;background:#fff;font-size:11px;font-weight:750;cursor:pointer}.checkitem input{accent-color:#477A65;margin:3px 0 0}.checkitem span small{display:block;font-size:9px;color:var(--muted);font-weight:500;margin-top:3px}
+    .nav{display:flex;gap:9px;margin:22px 0 10px}.btn{border:0;border-radius:14px;padding:13px 16px;font-size:13px;font-weight:850;min-height:48px}.btn.primary{background:var(--ink);color:#fff;flex:1}.btn.secondary{background:#E9EFEB;color:#38564A}.btn.text{background:transparent;color:#64777A;border:1px solid var(--line)}.btn.accent{background:#DCEFE5;color:#284D3F}.btn:active{transform:scale(.985)}
+    .tabs{display:none}.note-end{text-align:center;font-size:10px;color:#8A9998;padding:17px 8px 10px}.result-card{background:var(--ink);color:#fff;border-radius:22px;padding:23px;min-height:210px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;position:relative}.result-card:after{content:"";position:absolute;width:160px;height:160px;border-radius:50%;right:-55px;top:-50px;background:rgba(217,238,229,.12)}.result-kicker{font-size:9px;letter-spacing:.18em;color:#BBD5CB;font-weight:900;position:relative;z-index:1}.result-card h3{font-size:26px;line-height:1.25;letter-spacing:-.05em;margin:20px 0 10px;position:relative;z-index:1}.result-card p{font-size:13px;color:#E0ECE6;margin:0;position:relative;z-index:1;white-space:pre-wrap;overflow-wrap:anywhere}.result-card footer{font-size:11px;color:#B7CBC4;margin-top:22px;position:relative;z-index:1;white-space:pre-wrap;overflow-wrap:anywhere}.summaryline{padding:12px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;font-size:12px}.summaryline:last-child{border:0}.summaryline span{color:var(--muted);flex:0 0 94px}.summaryline b{text-align:right;white-space:pre-wrap;overflow-wrap:anywhere}
+    .toast{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));left:50%;transform:translate(-50%,18px);opacity:0;pointer-events:none;background:#182B39;color:#fff;padding:11px 16px;border-radius:100px;font-size:11px;font-weight:750;transition:.2s;z-index:50;white-space:nowrap;max-width:calc(100vw - 28px)}.toast.show{opacity:1;transform:translate(-50%,0)}
+    .hide{display:none!important}.footerline{font-size:10px;color:#899795;text-align:center;margin-top:24px}
+    @media(min-width:650px){main{padding:28px 26px 40px}.top{padding-left:26px;padding-right:26px}.card{padding:23px}.intro{padding:30px}.steps{gap:10px}.stepbtn{padding:12px}.scene-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media(max-width:380px){main{padding:15px 12px}.card{padding:15px}.options{grid-template-columns:1fr}.colors{grid-template-columns:repeat(4,1fr);gap:5px}.colorpick{font-size:10px;padding:9px 2px}.checkgrid{grid-template-columns:1fr}.quest-title{font-size:23px}}
+    @media print{body{background:#fff}.top,.steps,.nav,.privacy,.no-print{display:none!important}main{padding:0}.view{display:none!important}#s4{display:block!important}#s4>.card:not(#finishCard),#s4>.nav{display:none!important}#finishCard{display:block!important}.card,.result-card{box-shadow:none;break-inside:avoid}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="toprow">
+      <div class="brand"><div class="brandmark">心</div><div>마음코어<small>MY MAUM-CORE JOURNEY</small></div></div>
+      <div class="save" id="saveState">내 기기에 자동 저장</div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-meta"><span id="progressLabel">나의 여정 0 / 4</span><span id="progressPct">0%</span></div>
+      <div class="progress"><span id="progressBar"></span></div>
+    </div>
+  </header>
+  <main>
+    <section id="welcome" class="view active">
+      <div class="intro">
+        <div class="eyebrow">SENSE YOUR CORE</div>
+        <h1>나를 알아가는<br>네 가지 미션</h1>
+        <p>내가 어떤 사람인지 정답을 찾는 시간이 아니야. 지금의 나를 살펴보고, 나에게 필요한 것을 직접 골라보는 시간이야.</p>
+        <div class="intro-foot"><span class="mini-pill">4가지 미션</span><span class="mini-pill">정답 없음</span><span class="mini-pill">내 선택 존중</span></div>
+      </div>
+      <div class="privacy"><b>🔒 내 기록은 이 기기에만 저장돼</b>이 웹앱은 회원가입이 없어. 네가 고른 내용은 지금 사용하는 휴대폰의 브라우저에 저장되고, 강사나 다른 학생에게 자동으로 전송되지 않아. 다른 기기에서는 기록이 보이지 않을 수 있어.</div>
+      <div class="card">
+        <span class="sectiontag">오늘의 여정</span>
+        <h2>네 가지 미션을 시작해 볼까?</h2>
+        <p class="muted">각 미션은 수업 흐름에 맞춰 진행해. 화면의 안내를 보고 직접 선택하거나 적으면 돼. 말하고 싶지 않은 내용은 비워두거나 건너뛰어도 괜찮아.</p>
+        <div class="steps">
+          <button class="stepbtn" onclick="go('s1')"><span class="n">1</span>나의 선택</button>
+          <button class="stepbtn" onclick="go('s2')"><span class="n">2</span>다름과 협력</button>
+          <button class="stepbtn" onclick="go('s3')"><span class="n">3</span>필요한 조건</button>
+          <button class="stepbtn" onclick="go('s4')"><span class="n">4</span>나의 표현</button>
+        </div>
+        <div class="callout mint"><strong>기억해 줘</strong>색이나 선택은 성격 검사 결과가 아니야. 네가 어떤 의미로 골랐는지는 네가 가장 잘 알고 있어.</div>
+        <button class="btn primary" style="width:100%" onclick="go('s1')">첫 번째 미션 시작하기 →</button>
+      </div>
+    </section>
+
+    <section id="s1" class="view">
+      <div class="section-title"><div><div class="quest-no">MISSION 01 · SENSE</div><h1 class="quest-title">지금의 나를 발견하기</h1><p class="quest-intro">색과 가상의 학교 상황을 살펴보며 내가 고른 것과 그 이유를 찾아보자.</p></div></div>
+      <div class="steps"><button class="stepbtn active"><span class="n">1</span>나의 선택</button><button class="stepbtn" onclick="go('s2')"><span class="n">2</span>다름과 협력</button><button class="stepbtn" onclick="go('s3')"><span class="n">3</span>필요한 조건</button><button class="stepbtn" onclick="go('s4')"><span class="n">4</span>나의 표현</button></div>
+      <div class="card">
+        <span class="sectiontag">① 색으로 표현하기</span><h2>지금 눈에 들어오는 색은?</h2><p class="muted">어떤 색이든 좋아. 그 색이 너의 성격을 뜻하는 건 아니야.</p>
+        <div class="colors" id="colorChoices" style="margin-top:14px">
+          <button class="colorpick" data-color="빨강" onclick="pickColor('빨강',this)"><span class="swatch" style="background:#E77E70"></span>빨강</button>
+          <button class="colorpick" data-color="주황" onclick="pickColor('주황',this)"><span class="swatch" style="background:#EFA36F"></span>주황</button>
+          <button class="colorpick" data-color="노랑" onclick="pickColor('노랑',this)"><span class="swatch" style="background:#EFD17A"></span>노랑</button>
+          <button class="colorpick" data-color="초록" onclick="pickColor('초록',this)"><span class="swatch" style="background:#91B99A"></span>초록</button>
+          <button class="colorpick" data-color="파랑" onclick="pickColor('파랑',this)"><span class="swatch" style="background:#87AFCB"></span>파랑</button>
+          <button class="colorpick" data-color="보라" onclick="pickColor('보라',this)"><span class="swatch" style="background:#A797C3"></span>보라</button>
+          <button class="colorpick" data-color="회색" onclick="pickColor('회색',this)"><span class="swatch" style="background:#AEB8B8"></span>회색</button>
+          <button class="colorpick" data-color="기타" onclick="pickColor('기타',this)"><span class="swatch" style="background:linear-gradient(135deg,#F3C3B6,#B7D8C6,#B7C9E1)"></span>기타</button>
+        </div>
+        <div class="field"><label>이 색을 고른 이유나 떠오르는 느낌은?</label><input id="colorMeaning" maxlength="120" placeholder="예: 바다처럼 시원한 느낌이 떠올라" oninput="save()"></div>
+      </div>
+      <div class="card">
+        <span class="sectiontag">② 상황 선택하기</span><h2>어떤 상황을 살펴볼까?</h2><p class="muted">실제 경험이 아니어도 돼. 가장 궁금한 상황 하나를 골라봐.</p>
+        <div class="scene-grid" id="sceneChoices" style="margin-top:13px">
+          <button class="scene" data-scene="과제 시작" onclick="pickScene('과제 시작',this)"><span class="emoji">📚</span><b>과제 시작</b><p>무엇부터 해야 할지 아직 정해지지 않았어.</p></button>
+          <button class="scene" data-scene="모둠 발표" onclick="pickScene('모둠 발표',this)"><span class="emoji">🧩</span><b>모둠 발표</b><p>발표 준비를 해야 하는데 역할이 정해지지 않았어.</p></button>
+          <button class="scene" data-scene="친구의 메시지" onclick="pickScene('친구의 메시지',this)"><span class="emoji">💬</span><b>친구의 메시지</b><p>친구가 보낸 메시지의 뜻이 헷갈려.</p></button>
+          <button class="scene" data-scene="과제 마감" onclick="pickScene('과제 마감',this)"><span class="emoji">⏰</span><b>과제 마감</b><p>마감이 다가오는데 아직 할 일이 남았어.</p></button>
+          <button class="scene" data-scene="동아리 선택" onclick="pickScene('동아리 선택',this)"><span class="emoji">🎧</span><b>동아리 선택</b><p>새로운 동아리에 들어갈지 고민하고 있어.</p></button>
+          <button class="scene" data-scene="팀 의견 차이" onclick="pickScene('팀 의견 차이',this)"><span class="emoji">🤝</span><b>팀 의견 차이</b><p>팀원들의 생각이 달라 결정이 늦어지고 있어.</p></button>
+        </div>
+        <div id="sceneQuestion" class="hide">
+          <div class="field"><label id="sceneQ">이 상황에서 나는 무엇을 먼저 해볼까?</label><div class="options" id="sceneActions"></div></div>
+        </div>
+        <div class="pillrow" aria-label="선택 보완"><button class="pillbtn" onclick="pickFlex('둘 다 가능',this)">둘 다 가능</button><button class="pillbtn" onclick="pickFlex('상황에 따라 다름',this)">상황에 따라 다름</button><button class="pillbtn" onclick="pickFlex('잘 모르겠음',this)">잘 모르겠음</button><button class="pillbtn" onclick="pickFlex('건너뛰기',this)">건너뛰기</button></div>
+      </div>
+      <div class="card">
+        <span class="sectiontag">③ 나의 이유 찾기</span><h2>왜 그 선택을 했을까?</h2><p class="muted">정답을 쓰는 게 아니야. 네가 중요하게 생각한 것을 적어봐.</p>
+        <div class="field"><label>내가 고른 행동 또는 선택</label><input id="choiceReasonAction" maxlength="150" placeholder="예: 먼저 역할을 나누고 시작한다" oninput="save()"></div>
+        <div class="field"><label>그때 중요하게 본 것은?</label><input id="choiceReason" maxlength="150" placeholder="예: 모두가 할 일을 알고 시작하는 것" oninput="save()"></div>
+        <div class="field"><label>이 선택에 영향을 준 조건이 있었을까?</label><textarea id="choiceCondition" maxlength="300" placeholder="예: 시간이 부족했어 / 안내가 더 필요했어 / 혼자 결정하기 어려웠어" oninput="save()"></textarea></div>
+      </div>
+      <div class="nav"><button class="btn text" onclick="go('welcome')">처음</button><button class="btn primary" onclick="go('s2')">미션 1 완료 · 다음 →</button></div>
+    </section>
+
+    <section id="s2" class="view">
+      <div class="quest-no">MISSION 02 · CORE</div><h1 class="quest-title">다름을 이해하고 함께하기</h1><p class="quest-intro">겉으로 같은 행동에도 다른 이유가 있을 수 있어. 서로의 차이를 알아보고 함께할 방법을 정해보자.</p>
+      <div class="steps"><button class="stepbtn done" onclick="go('s1')"><span class="n">✓</span>나의 선택</button><button class="stepbtn active"><span class="n">2</span>다름과 협력</button><button class="stepbtn" onclick="go('s3')"><span class="n">3</span>필요한 조건</button><button class="stepbtn" onclick="go('s4')"><span class="n">4</span>나의 표현</button></div>
+      <div class="card">
+        <span class="sectiontag">① 같은 행동, 다른 이유</span><h2>두 학생은 왜 자료를 다시 확인할까?</h2><p class="muted">행동은 같아도 중요하게 여긴 것은 다를 수 있어.</p>
+        <div class="scene-grid" style="margin-top:13px">
+          <div class="scene" style="cursor:default"><span class="emoji">🔎</span><b>학생 A</b><p>실수를 줄이고 싶어서 자료를 다시 확인해.</p></div>
+          <div class="scene" style="cursor:default"><span class="emoji">💡</span><b>학생 B</b><p>새로운 아이디어를 더 찾고 싶어서 자료를 다시 확인해.</p></div>
+        </div>
+        <div class="field"><label>이 행동을 하는 또 다른 이유는?</label><input id="otherReason" maxlength="160" placeholder="예: 팀원에게 설명할 부분을 확인하려고" oninput="save()"></div>
+      </div>
+      <div class="card">
+        <span class="sectiontag">② 우리 팀 사용 설명서</span><h2>팀이 잘 움직이려면?</h2><p class="muted">팀원들과 이야기한 뒤, 우리 팀이 정한 내용을 내 휴대폰에 기록해 봐.</p>
+        <div class="field"><label>팀 이름 (선택)</label><input id="teamName" maxlength="40" placeholder="예: 아이디어 탐험대" oninput="save()"></div>
+        <div class="field"><label>내가 맡은 역할 (선택)</label><input id="teamRole" maxlength="60" placeholder="예: 기록, 시간 확인, 의견 모으기" oninput="save()"></div>
+        <div class="field"><label>우리 팀의 협력 약속을 적어보자</label><input id="teamRule1" maxlength="120" placeholder="1. 시작할 때는…" oninput="save()"><input id="teamRule2" maxlength="120" placeholder="2. 의견이 다르면…" style="margin-top:8px" oninput="save()"><input id="teamRule3" maxlength="120" placeholder="3. 어려움이 생기면…" style="margin-top:8px" oninput="save()"></div>
+        <div class="callout blue"><strong>협력 힌트</strong>시작 방법 · 역할 나누기 · 의견 차이 다루기 · 도움 요청하기 · 잠깐 멈춘 뒤 다시 시작하기</div>
+      </div>
+      <div class="nav"><button class="btn text" onclick="go('s1')">← 이전</button><button class="btn primary" onclick="go('s3')">미션 2 완료 · 다음 →</button></div>
+    </section>
+
+    <section id="s3" class="view">
+      <div class="quest-no">MISSION 03 · MOVE</div><h1 class="quest-title">움직이기 위한 조건 찾기</h1><p class="quest-intro">하고 싶은 일이 있어도 조건이 맞지 않으면 시작하기 어려울 수 있어. 지금 필요한 것을 골라보자.</p>
+      <div class="steps"><button class="stepbtn done" onclick="go('s1')"><span class="n">✓</span>나의 선택</button><button class="stepbtn done" onclick="go('s2')"><span class="n">✓</span>다름과 협력</button><button class="stepbtn active"><span class="n">3</span>필요한 조건</button><button class="stepbtn" onclick="go('s4')"><span class="n">4</span>나의 표현</button></div>
+      <div class="mission"><span class="badge">TEAM CHALLENGE</span><h3>모둠 발표 준비 미션</h3><p>우리 팀은 짧은 발표를 준비해야 해. 시간은 부족하고, 역할은 분명하지 않고, 필요한 자료 일부도 없어. 무엇부터 해결하면 좋을까?</p></div>
+      <div class="card">
+        <span class="sectiontag">① 필요한 조건 고르기</span><h2>우리 팀에 필요한 조건은?</h2><p class="muted">팀과 상의해 가장 중요한 조건을 최대 2개까지 골라봐.</p>
+        <div class="checkgrid" id="conditionChoices" style="margin-top:13px">
+          <label class="checkitem"><input type="checkbox" value="목표가 분명함" onchange="toggleConditions(this)"><span>목표가 분명함<small>무엇을 끝내야 하는지 알기</small></span></label>
+          <label class="checkitem"><input type="checkbox" value="필요한 정보" onchange="toggleConditions(this)"><span>필요한 정보<small>방법이나 자료 확인하기</small></span></label>
+          <label class="checkitem"><input type="checkbox" value="충분한 시간" onchange="toggleConditions(this)"><span>충분한 시간<small>서두르지 않고 진행하기</small></span></label>
+          <label class="checkitem"><input type="checkbox" value="역할 나누기" onchange="toggleConditions(this)"><span>역할 나누기<small>각자 할 일을 알기</small></span></label>
+          <label class="checkitem"><input type="checkbox" value="조용한 공간" onchange="toggleConditions(this)"><span>조용한 공간<small>집중할 수 있는 환경</small></span></label>
+          <label class="checkitem"><input type="checkbox" value="도움 요청" onchange="toggleConditions(this)"><span>도움 요청<small>막힐 때 물어볼 사람</small></span></label>
+          <label class="checkitem"><input type="checkbox" value="짧은 휴식" onchange="toggleConditions(this)"><span>짧은 휴식<small>잠깐 멈추고 다시 시작하기</small></span></label>
+          <label class="checkitem"><input type="checkbox" value="선택권" onchange="toggleConditions(this)"><span>선택권<small>가능한 방법 중 직접 고르기</small></span></label>
+        </div>
+        <div class="hint" id="conditionCount">0 / 2개 선택</div>
+      </div>
+      <div class="card">
+        <span class="sectiontag">② 갑자기 조건이 바뀐다면?</span><h2>변화 카드 뽑기</h2><p class="muted">상황이 달라지면 계획도 바꿀 수 있어. 아래 카드 중 하나를 눌러봐.</p>
+        <div class="scene-grid" style="margin-top:13px">
+          <button class="scene" data-change="time" onclick="pickChange('time',this)"><span class="emoji">⌛</span><b>시간이 줄어듦</b><p>준비 시간이 10분으로 줄었어.</p></button>
+          <button class="scene" data-change="absent" onclick="pickChange('absent',this)"><span class="emoji">🪑</span><b>팀원 한 명이 빠짐</b><p>역할을 맡은 팀원이 참여하지 못해.</p></button>
+          <button class="scene" data-change="unclear" onclick="pickChange('unclear',this)"><span class="emoji">❓</span><b>안내가 불명확함</b><p>준비물과 활동 규칙이 정확하지 않아.</p></button>
+        </div>
+        <div class="field"><label>계속할 것은?</label><input id="keepPlan" maxlength="140" placeholder="예: 발표의 핵심 주제" oninput="save()"></div>
+        <div class="field"><label>줄이거나 바꿀 것은?</label><input id="changePlan" maxlength="140" placeholder="예: 발표 자료를 3장으로 줄이기" oninput="save()"></div>
+        <div class="field"><label>도움을 요청한다면?</label><input id="askHelp" maxlength="140" placeholder="예: 자료 위치를 선생님께 확인하기" oninput="save()"></div>
+      </div>
+      <div class="card">
+        <span class="sectiontag">③ 나에게 필요한 조건</span><h2>내가 움직이기 쉬워지려면?</h2>
+        <div class="field"><label>내가 먼저 확인하고 싶은 조건</label><input id="myCondition" maxlength="140" placeholder="예: 해야 할 일을 먼저 확인할 수 있으면 좋아" oninput="save()"></div>
+        <div class="field"><label>그 조건이 있다면 내가 해볼 행동은?</label><input id="conditionAction" maxlength="140" placeholder="예: 오늘 할 일 하나를 정해서 시작하기" oninput="save()"></div>
+      </div>
+      <div class="nav"><button class="btn text" onclick="go('s2')">← 이전</button><button class="btn primary" onclick="go('s4')">미션 3 완료 · 다음 →</button></div>
+    </section>
+
+    <section id="s4" class="view">
+      <div class="quest-no">MISSION 04 · RETURN</div><h1 class="quest-title">나의 원트를 표현하기</h1><p class="quest-intro">지금 바라는 변화와 해보고 싶은 행동을 나만의 방식으로 표현해 보자.</p>
+      <div class="steps"><button class="stepbtn done" onclick="go('s1')"><span class="n">✓</span>나의 선택</button><button class="stepbtn done" onclick="go('s2')"><span class="n">✓</span>다름과 협력</button><button class="stepbtn done" onclick="go('s3')"><span class="n">✓</span>필요한 조건</button><button class="stepbtn active"><span class="n">4</span>나의 표현</button></div>
+      <div class="card">
+        <span class="sectiontag">① 나의 원트</span><h2>지금 내가 바라는 것은?</h2><p class="muted">원트는 지금 경험을 바탕으로 내가 바라는 변화·경험·도움·행동 방향을 직접 표현한 말이야.</p>
+        <div class="field"><label>내가 바라는 변화나 경험</label><textarea id="want" maxlength="180" placeholder="예: 부담을 조금 덜고 싶어 / 내 의견을 편하게 말하고 싶어" oninput="save();refreshCard()"></textarea></div>
+        <div class="field"><label>내가 해볼 작은 행동</label><input id="wantAction" maxlength="160" placeholder="예: 다음 모둠활동에서 내가 할 수 있는 역할부터 말해보기" oninput="save();refreshCard()"></div>
+        <div class="field"><label>언제·어디서 해볼까?</label><input id="wantWhen" maxlength="140" placeholder="예: 다음 모둠활동이 시작될 때" oninput="save();refreshCard()"></div>
+        <div class="field"><label>필요한 도움이나 조건</label><input id="wantSupport" maxlength="140" placeholder="예: 역할을 고를 시간을 먼저 갖기" oninput="save();refreshCard()"></div>
+        <div class="field"><label>잘 안 될 때 바꿔볼 방법</label><input id="wantBackup" maxlength="140" placeholder="예: 말하기 어렵다면 카드로 먼저 표시하기" oninput="save();refreshCard()"></div>
+      </div>
+      <div class="card">
+        <span class="sectiontag">② 나의 표현 방식 선택</span><h2>어떤 모습으로 남기고 싶어?</h2><p class="muted">어느 방식을 골라도 활동의 의미는 같아. 실제 제작은 수업에서 안내받은 방법으로 진행하면 돼.</p>
+        <div class="options" style="margin-top:13px">
+          <button class="option selected" id="mode-ai" onclick="setMode('ai')">🎨 AI 창작 카드<small>내 문장을 포스터·캐릭터 카드로 표현</small></button>
+          <button class="option" id="mode-sensory" onclick="setMode('sensory')">🌿 향기·감각 표현<small>향 또는 무향, 색과 문장으로 표현</small></button>
+          <button class="option" id="mode-paper" onclick="setMode('paper')">✍️ 나만의 종이 카드<small>짧은 문장과 상징으로 표현</small></button>
+          <button class="option" id="mode-unsure" onclick="setMode('unsure')">💭 아직 정하지 않음<small>수업 중에 골라도 괜찮아</small></button>
+        </div>
+        <div id="modeDetails" class="callout blue"><strong>AI 창작 카드</strong>아래에서 미리보기 카드를 만들 수 있어. AI 이미지 생성은 별도 도구에서 진행하며, 이 앱은 네가 정한 문장을 정리해 줘.</div>
+        <div id="sensoryDetails" class="hide">
+          <div class="field"><label>감각 표현 방식</label><div class="pillrow"><button class="pillbtn" onclick="setSense('향 사용',this)">향 사용</button><button class="pillbtn" onclick="setSense('무향',this)">무향</button><button class="pillbtn" onclick="setSense('색·문장만 사용',this)">색·문장만 사용</button></div></div>
+          <div class="field"><label>결과물을 사용하고 싶은 장면</label><input id="sensoryUse" maxlength="140" placeholder="예: 책상 위에 두고 내가 정한 문장을 다시 보기" oninput="save()"></div>
+          <div class="callout"><strong>향 사용은 선택이야</strong>향에 민감하거나 사용을 원하지 않으면 무향으로 참여할 수 있어. 실제 원료 사용과 제품 제작은 수업 담당자의 안전 안내와 기관 기준을 따라야 해. 이 앱은 배합법이나 사용 안전을 판정하지 않아.</div>
+        </div>
+        <div class="field"><label>카드에 넣을 제목 (선택)</label><input id="cardTitle" maxlength="48" placeholder="예: 나의 속도로, 한 걸음씩" oninput="save();refreshCard()"></div>
+        <div class="result-card" id="previewCard"><div class="result-kicker">MY MAUM-CORE CARD</div><div><h3 id="previewTitle">나의 속도로, 한 걸음씩</h3><p id="previewWant">내가 바라는 변화를 이곳에 적어봐.</p></div><footer id="previewAction">내가 해볼 작은 행동</footer></div>
+        <div class="nav no-print" style="margin-bottom:0"><button class="btn secondary" onclick="downloadCard()">카드 이미지 저장</button><button class="btn text" onclick="copyPrompt()">AI 프롬프트 복사</button></div>
+        <p class="hint">이미지 저장은 네 휴대폰에 PNG 파일로 내려받는 기능이야. AI 프롬프트는 네가 선택한 문장을 그대로 정리해 줘.</p>
+      </div>
+      <div class="card">
+        <span class="sectiontag">③ RETURN · 다시 살펴보기</span><h2>나에게 다시 질문하기</h2><p class="muted">해본 뒤에 달라진 점이 있는지, 어려웠던 점이 있는지 다시 살펴보자. 아직 해보기 전이라면 예상만 적어도 괜찮아.</p>
+        <div class="field"><label>지금 내 생각이나 느낌은?</label><input id="returnNow" maxlength="140" placeholder="예: 조금 정리된 느낌 / 아직 잘 모르겠어" oninput="save()"></div>
+        <div class="field"><label>실제로 해본 뒤 무엇을 확인할까?</label><input id="returnCheck" maxlength="150" placeholder="예: 역할을 먼저 정했을 때 시작하기 쉬웠는지" oninput="save()"></div>
+        <div class="field"><label>다음에는 무엇을 바꿔볼까?</label><input id="returnAdjust" maxlength="150" placeholder="예: 행동을 더 작게 나누기" oninput="save()"></div>
+      </div>
+      <div class="card" id="finishCard">
+        <span class="sectiontag">MY JOURNEY · COMPLETE</span><h2>나의 마음코어 기록</h2><p class="muted">내가 직접 고른 것과 적은 문장을 모아봤어. 잘했는지 점수를 매기지 않아. 이 기록은 네가 다음 선택을 할 때 참고할 수 있는 메모야.</p>
+        <div id="finalSummary" style="margin-top:12px"></div>
+        <div class="nav no-print"><button class="btn primary" onclick="downloadCard()">나의 카드 저장하기</button><button class="btn secondary" onclick="window.print()">인쇄하기</button></div>
+        <button class="btn text no-print" style="width:100%;margin-top:5px" onclick="clearAll()">이 기기의 내 기록 지우기</button>
+      </div>
+      <div class="nav"><button class="btn text" onclick="go('s3')">← 이전</button><button class="btn primary" onclick="finishJourney()">나의 여정 마무리 ✓</button></div>
+    </section>
+    <div class="footerline">마음코어 · SENSE → CORE → MOVE → RETURN<br>정답을 정하는 앱이 아니라, 나의 선택을 기록하는 도구</div>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+'use strict';
+const STORAGE_KEY='maumcore-student-app-v1';
+const defaultData={color:'',colorMeaning:'',scene:'',sceneAction:'',flex:'',choiceReasonAction:'',choiceReason:'',choiceCondition:'',otherReason:'',teamName:'',teamRole:'',teamRule1:'',teamRule2:'',teamRule3:'',conditions:[],change:'',keepPlan:'',changePlan:'',askHelp:'',myCondition:'',conditionAction:'',want:'',wantAction:'',wantWhen:'',wantSupport:'',wantBackup:'',mode:'ai',sense:'',sensoryUse:'',cardTitle:'',returnNow:'',returnCheck:'',returnAdjust:'',completed:[]};
+let data={...defaultData};
+const sceneData={
+ '과제 시작':{question:'과제를 시작할 때 나는 무엇부터 해보고 싶어?',actions:['먼저 할 일을 정리한다','다른 방법이나 아이디어를 찾아본다']},
+ '모둠 발표':{question:'발표 준비를 시작할 때 나는 무엇부터 해보고 싶어?',actions:['먼저 역할과 순서를 정한다','다른 아이디어를 먼저 모아본다']},
+ '친구의 메시지':{question:'메시지의 뜻이 헷갈릴 때 나는 어떻게 할까?',actions:['무슨 뜻인지 직접 물어본다','조금 더 생각하고 답한다']},
+ '과제 마감':{question:'마감이 다가오는데 할 일이 남았다면?',actions:['남은 일을 순서대로 적는다','할 수 있는 것부터 바로 시작한다']},
+ '동아리 선택':{question:'새로운 동아리를 고를 때 무엇을 더 보고 싶어?',actions:['새로운 경험을 해볼 수 있는지','활동 방식과 시간을 미리 확인하는지']},
+ '팀 의견 차이':{question:'팀원들의 생각이 다를 때 나는 무엇을 해볼까?',actions:['각자 이유를 먼저 들어본다','목표와 조건을 다시 정리한다']}
+};
+function load(){try{const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}');data={...defaultData,...saved};if(!Array.isArray(data.conditions))data.conditions=[];if(!Array.isArray(data.completed))data.completed=[];}catch(_){data={...defaultData};}}
+function save(){readFields();try{localStorage.setItem(STORAGE_KEY,JSON.stringify(data));const s=document.getElementById('saveState');if(s)s.textContent='✓ 이 기기에 저장됨';}catch(_){document.getElementById('saveState').textContent='저장 공간 확인 필요';}updateProgress();refreshCard();}
+function readFields(){Object.keys(defaultData).forEach(k=>{const el=document.getElementById(k);if(!el)return;if(el.type==='checkbox')data[k]=el.checked;else if(el.matches('input,textarea,select'))data[k]=el.value;});}
+function restoreFields(){Object.keys(data).forEach(k=>{const el=document.getElementById(k);if(el&&el.matches('input,textarea,select'))el.value=data[k]??'';});}
+function go(id){readFields();const current=document.querySelector('.view.active')?.id;const order=['s1','s2','s3','s4'];const from=order.indexOf(current),to=order.indexOf(id);if(from>=0&&to===from+1&&!data.completed.includes(current))data.completed.push(current);document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));save();window.scrollTo({top:0,behavior:'smooth'});}
+function updateProgress(){const ids=['s1','s2','s3','s4'];const n=data.completed.length;const pct=Math.round(n/4*100);document.getElementById('progressLabel').textContent=`나의 여정 ${n} / 4`;document.getElementById('progressPct').textContent=pct+'%';document.getElementById('progressBar').style.width=pct+'%';}
+function pickColor(v,el){data.color=v;document.querySelectorAll('.colorpick').forEach(x=>x.classList.toggle('selected',x===el));save();}
+function pickScene(v,el){data.scene=v;data.sceneAction='';document.querySelectorAll('[data-scene]').forEach(x=>x.classList.toggle('selected',x===el));const q=sceneData[v];document.getElementById('sceneQuestion').classList.remove('hide');document.getElementById('sceneQ').textContent=q.question;document.getElementById('sceneActions').innerHTML=q.actions.map((a,i)=>`<button class="option ${data.sceneAction===a?'selected':''}" onclick="pickSceneAction(${i})">${esc(a)}</button>`).join('');save();}
+function pickSceneAction(i){const q=sceneData[data.scene];if(!q)return;const previous=data.sceneAction;data.sceneAction=q.actions[i];document.querySelectorAll('#sceneActions .option').forEach((x,j)=>x.classList.toggle('selected',j===i));const a=document.getElementById('choiceReasonAction');if(a&&(!a.value||a.value===previous)){a.value=data.sceneAction;}save();}
+function pickFlex(v,el){data.flex=v;document.querySelectorAll('#s1 .pillbtn').forEach(x=>x.classList.toggle('selected',x===el));save();}
+function setMode(v){data.mode=v;['ai','sensory','paper','unsure'].forEach(x=>document.getElementById('mode-'+x).classList.toggle('selected',x===v));document.getElementById('sensoryDetails').classList.toggle('hide',v!=='sensory');const text={ai:'<strong>AI 창작 카드</strong>아래에서 미리보기 카드를 만들 수 있어. AI 이미지 생성은 별도 도구에서 진행하며, 이 앱은 네가 정한 문장을 정리해 줘.',sensory:'<strong>향기·감각 표현</strong>향을 사용하거나 무향으로 참여할 수 있어. 향기와 색은 네가 표현하고 싶은 감각을 돕는 선택지일 뿐, 마음이나 성격을 판정하지 않아.',paper:'<strong>나만의 종이 카드</strong>원트와 행동 문장을 짧게 적고 색이나 상징을 더해 표현해 봐.',unsure:'<strong>아직 정하지 않아도 괜찮아</strong>수업에서 활동 설명을 들은 뒤 골라도 돼.'};document.getElementById('modeDetails').innerHTML=text[v];save();}
+function setSense(v,el){data.sense=v;document.querySelectorAll('#sensoryDetails .pillbtn').forEach(x=>x.classList.toggle('selected',x===el));save();}
+function toggleConditions(el){if(el.checked&&data.conditions.length>=2){el.checked=false;toast('가장 중요한 두 가지만 골라봐.');return;}if(el.checked&&!data.conditions.includes(el.value))data.conditions.push(el.value);if(!el.checked)data.conditions=data.conditions.filter(x=>x!==el.value);document.getElementById('conditionCount').textContent=data.conditions.length+' / 2개 선택';save();}
+function pickChange(v,el){data.change=v;document.querySelectorAll('[data-change]').forEach(x=>x.classList.toggle('selected',x===el));save();}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(window.__toast);window.__toast=setTimeout(()=>el.classList.remove('show'),2200);}
+function refreshCard(){const val=(id,fb='')=>(document.getElementById(id)?.value||'').trim()||fb;const title=val('cardTitle','나의 속도로, 한 걸음씩');const want=val('want','내가 바라는 변화를 이곳에 적어봐.');const action=val('wantAction','내가 해볼 작은 행동');document.getElementById('previewTitle').textContent=title;document.getElementById('previewWant').textContent=want;document.getElementById('previewAction').textContent=action;}
+function makePrompt(){const title=(data.cardTitle||'나의 한 걸음').trim(),want=(data.want||'내가 바라는 변화').trim(),action=(data.wantAction||'내가 선택한 작은 행동').trim(),when=(data.wantWhen||'학생이 정한 때').trim(),support=(data.wantSupport||'학생이 정한 조건').trim();return `중학생이 직접 정한 문장을 바꾸지 않고 표현 카드 이미지로 디자인해줘.\n제목: ${title}\n내가 바라는 변화: ${want}\n내가 해볼 행동: ${action}\n실행할 때: ${when}\n필요한 조건: ${support}\n\n디자인: 세련된 청소년 편집 디자인, 명확한 위계, 읽기 쉬운 큰 한글 글자, 상징 일러스트 1개, 넉넉한 여백.\n주의: 문장의 의미를 바꾸거나 성격·심리 상태·코어에너지 유형을 추측하지 말 것. 진단이나 점수를 붙이지 말 것. 학생이 직접 작성한 문장을 그대로 보존할 것.`;}
+async function copyPrompt(){save();const text=makePrompt();try{await navigator.clipboard.writeText(text);toast('AI 제작 프롬프트를 복사했어.');}catch(_){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast('AI 제작 프롬프트를 복사했어.');}}
+function downloadCard(){save();const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1350;const c=canvas.getContext('2d');const bg=c.createLinearGradient(0,0,1080,1350);bg.addColorStop(0,'#182B39');bg.addColorStop(1,'#304B56');c.fillStyle=bg;c.fillRect(0,0,1080,1350);c.fillStyle='rgba(217,238,229,.10)';c.beginPath();c.arc(930,160,250,0,Math.PI*2);c.fill();c.fillStyle='#BBD5CB';c.font='700 30px system-ui, sans-serif';c.fillText('MY MAUM-CORE CARD',90,120);c.fillStyle='#FFFFFF';c.font='800 76px system-ui, sans-serif';wrapText(c,data.cardTitle||'나의 속도로, 한 걸음씩',90,390,890,100,2);c.fillStyle='#E0ECE6';c.font='500 43px system-ui, sans-serif';wrapText(c,data.want||'내가 바라는 변화',90,650,880,66,4);c.fillStyle='#B7CBC4';c.font='500 32px system-ui, sans-serif';wrapText(c,data.wantAction||'내가 해볼 작은 행동',90,1050,880,54,3);c.fillStyle='#A8C9BA';c.font='600 26px system-ui, sans-serif';c.fillText('SENSE → CORE → MOVE → RETURN',90,1260);const a=document.createElement('a');a.download='my-maumcore-card.png';a.href=canvas.toDataURL('image/png');a.click();toast('카드 이미지를 저장했어.');}
+function wrapText(ctx,text,x,y,maxWidth,lineHeight,maxLines){const words=Array.from(String(text));let line='',lines=[];for(const ch of words){const test=line+ch;if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=ch;}else line=test;}if(line)lines.push(line);lines.slice(0,maxLines).forEach((l,i)=>ctx.fillText(l,x,y+i*lineHeight));if(lines.length>maxLines){let last=lines[maxLines-1];while(ctx.measureText(last+'…').width>maxWidth&&last.length)last=last.slice(0,-1);ctx.fillText(last+'…',x,y+(maxLines-1)*lineHeight);}}
+function makeSummary(){const rows=[['색과 느낌',data.color?(data.color+(data.colorMeaning?' · '+data.colorMeaning:'')):'선택하지 않음'],['살펴본 상황',data.scene||'선택하지 않음'],['나의 선택',data.choiceReasonAction||data.sceneAction||'기록하지 않음'],['중요하게 본 것',data.choiceReason||'기록하지 않음'],['팀 약속',[data.teamRule1,data.teamRule2,data.teamRule3].filter(Boolean).join(' / ')||'기록하지 않음'],['필요한 조건',data.conditions.join(', ')||'선택하지 않음'],['나의 원트',data.want||'기록하지 않음'],['작은 행동',data.wantAction||'기록하지 않음'],['표현 방식',({ai:'AI 창작 카드',sensory:'향기·감각 표현',paper:'종이 카드',unsure:'아직 정하지 않음'})[data.mode]],['RETURN',data.returnCheck||'실행 뒤 다시 확인하기']];document.getElementById('finalSummary').innerHTML=rows.map(([a,b])=>`<div class="summaryline"><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('');}
+function finishJourney(){readFields();if(!data.completed.includes('s4'))data.completed.push('s4');save();refreshCard();makeSummary();document.getElementById('finishCard').scrollIntoView({behavior:'smooth',block:'start'});toast('네 가지 미션을 마쳤어. 기록을 확인해 봐.');}
+function clearAll(){if(!confirm('이 기기에 저장된 마음코어 기록을 모두 지울까?'))return;localStorage.removeItem(STORAGE_KEY);data={...defaultData};restoreFields();document.querySelectorAll('.colorpick,.scene,.pillbtn,[data-change]').forEach(x=>x.classList.remove('selected'));document.querySelectorAll('#conditionChoices input').forEach(x=>x.checked=false);document.getElementById('sceneQuestion').classList.add('hide');setMode('ai');updateProgress();refreshCard();makeSummary();go('welcome');toast('기록을 모두 지웠어.');}
+function init(){load();restoreFields();if(data.color)document.querySelectorAll('.colorpick').forEach(x=>x.classList.toggle('selected',x.dataset.color===data.color));if(data.scene){const el=document.querySelector(`[data-scene="${CSS.escape(data.scene)}"]`);if(el)pickScene(data.scene,el);}if(data.flex)document.querySelectorAll('.pillbtn').forEach(x=>x.classList.toggle('selected',x.textContent.trim()===data.flex));if(data.conditions.length){document.querySelectorAll('#conditionChoices input').forEach(x=>x.checked=data.conditions.includes(x.value));document.getElementById('conditionCount').textContent=data.conditions.length+' / 2개 선택';}if(data.change){const el=document.querySelector(`[data-change="${data.change}"]`);if(el)el.classList.add('selected');}setMode(data.mode||'ai');if(data.sense)document.querySelectorAll('#sensoryDetails .pillbtn').forEach(x=>x.classList.toggle('selected',x.textContent.trim()===data.sense));updateProgress();refreshCard();makeSummary();}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.__installPrompt=e;});
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+init();
+</script>
+</body>
+</html>
